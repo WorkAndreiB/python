@@ -1,5 +1,5 @@
 import json
-from datetime import date
+import string
 from typing import Any
 from pathlib import Path
 
@@ -82,6 +82,18 @@ class JSONTaskStorage(TaskStorage):
             status=TaskStatus(data["status"]),
             priority=TaskPriority(data["priority"]),
         )
+        
+    def create_task(self, title: str, description: str, status: TaskStatus = TaskStatus.TODO, 
+                    priority: TaskPriority = TaskPriority.MEDIUM):
+        task = Task(
+            id=self.compute_task_id(),
+            title=title,
+            description=description,
+            status=status,
+            priority=priority,
+        )
+        self.store(task)
+        return task
             
     def store(self, task: Task):
         """
