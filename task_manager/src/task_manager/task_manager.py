@@ -19,27 +19,17 @@ class TaskManager:
             description (str): The description of the task.
             status (TaskStatus, optional): The status of the task. Defaults to TaskStatus.TODO.
             priority (TaskPriority, optional): The priority of the task. Defaults to TaskPriority.MEDIUM.
-            completion_date (date | None, optional): The completion date of the task. Defaults to None.
 
         Returns:
             Task: The created task.
         Raises:
-            ValueError: If the title is empty.
+            ValueError: If the title or description is empty.
         """
         
         self.__validate_input(title)
         self.__validate_input(description)
         
-        task = Task(
-            id=self.storage.compute_task_id(),
-            title=title,
-            description=description,
-            status=status,
-            priority=priority,
-        )
-        
-        self.storage.store(task)
-        return task
+        return self.storage.create_and_store_task(title, description, status, priority)
     
     def store_tasks(self, tasks: list[Task]):
         self.storage.store_all(tasks)
