@@ -83,8 +83,8 @@ class JSONTaskStorage(TaskStorage):
             priority=TaskPriority(data["priority"]),
         )
         
-    def create_task(self, title: str, description: str, status: TaskStatus = TaskStatus.TODO, 
-                    priority: TaskPriority = TaskPriority.MEDIUM):
+    def create_and_store_task(self, title: str, description: str, status: TaskStatus = TaskStatus.TODO, 
+                    priority: TaskPriority = TaskPriority.MEDIUM) -> Task:
         task = Task(
             id=self.compute_task_id(),
             title=title,

@@ -29,7 +29,7 @@ class TaskManager:
         self.__validate_input(title)
         self.__validate_input(description)
         
-        self.storage.create_task(title, description, status, priority)
+        return self.storage.create_and_store_task(title, description, status, priority)
     
     def store_tasks(self, tasks: list[Task]):
         self.storage.store_all(tasks)

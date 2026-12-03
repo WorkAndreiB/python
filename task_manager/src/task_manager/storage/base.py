@@ -1,7 +1,12 @@
 from abc import ABC, abstractmethod
-from task_manager.models import Task, TaskFilter
+from task_manager.models import Task, TaskFilter, TaskStatus, TaskPriority
 
 class TaskStorage(ABC):
+    @abstractmethod
+    def create_and_store_task(self, title: str, description: str, status: TaskStatus = TaskStatus.TODO, 
+                        priority: TaskPriority = TaskPriority.MEDIUM) -> Task:
+        pass
+    
     @abstractmethod
     def store(self, task: Task):
         pass
